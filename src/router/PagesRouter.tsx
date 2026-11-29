@@ -41,6 +41,7 @@ export const PagesRouter = () => {
         {/*<Route path='media/:player' element={<PageManual/>}/>*/}
         <Route path='faq' element={<Blank/>}/>
         <Route path='about' element={<PageAbout/>}/>
+        <Route path='topup' element={<Blank/>}/>
       </Route>
 
 

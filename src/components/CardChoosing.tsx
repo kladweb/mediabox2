@@ -3,9 +3,13 @@ import { Box, Card, CardContent, CardMedia, Typography } from '@mui/material';
 import { appColors } from "../services/appColors";
 import { operators } from "../data/dataIPTV";
 import type { ITranslate, PropsOperator } from "../types/typesBox";
+import i18n from "../services/i18n.ts";
+import { NavLink, useParams } from "react-router-dom";
 
 export const CardChoosing = ({operator}: PropsOperator) => {
   const {t}: ITranslate = useTranslation();
+  const currentLang = useParams();
+  const lang = currentLang.language;
   const prices: string[] = `${t(`operators:price-${operator}`)}`.split('-');
   const descriptions: string[] = `${t(`operators:description-${operator}`)}`.split('-');
   const links: string[] = operators[operator as keyof (typeof operators)]['links'];
@@ -143,6 +147,37 @@ export const CardChoosing = ({operator}: PropsOperator) => {
               }
             </div>
             :
+            null
+        }
+        {
+          (i18n.exists(`operators:topup-${operator}`)) ?
+            <NavLink
+              to={`/${lang}/topup`}
+              className='nav-cards'
+            >
+              <Box
+                component='div'
+                sx={{
+                  display: 'inline-block',
+                  p: '0.4em 1em 0.5em',
+                  mt: '1em',
+                  textDecoration: 'none',
+                  color: `${appColors.mid1}`,
+                  fontSize: {xs: '1rem', md: '1.1rem'},
+                  fontWeight: '400',
+                  borderRadius: '0.75em',
+                  border: 'solid 2px',
+                  cursor: 'pointer',
+                  transition: '0.2s',
+                  ':hover': {
+                    opacity: '0.8',
+                    transition: '0.2s'
+                  }
+                }}
+              >
+                {t(`operators:topup-${operator}`)}
+              </Box>
+            </NavLink> :
             null
         }
       </CardContent>
