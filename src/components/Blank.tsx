@@ -13,7 +13,7 @@ export const Blank = () => {
       justifyContent: "center",
       alignItems: "center"
     }}>
-      <Box component='h5' sx={{
+      <Box component='p' sx={{
         display: "block",
         px: "0.25em",
         fontSize: "1.5em",

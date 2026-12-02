@@ -166,7 +166,7 @@ export const CardChoosing = ({operator}: PropsOperator) => {
                   fontSize: {xs: '1rem', md: '1.1rem'},
                   fontWeight: '400',
                   borderRadius: '0.75em',
-                  border: 'solid 2px',
+                  border: 'solid 3px',
                   cursor: 'pointer',
                   transition: '0.2s',
                   ':hover': {

@@ -54,7 +54,7 @@ export const AboutUs = () => {
         {/*</Box>*/}
         <Box component='p' sx={sxParagraphAbout1}>{t('about:aboutContent05')}</Box>
         <Box component='p' sx={{my: '1rem', fontStyle: 'italic', textAlign: 'center'}}>{t('about:aboutContent06')}</Box>
-        <Box component='p' sx={sxParagraphAbout1}>{t('about:aboutContent07')}</Box>
+        {/*<Box component='p' sx={sxParagraphAbout1}>{t('about:aboutContent07')}</Box>*/}
         <Box
           component='h3'
           sx={{
