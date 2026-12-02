@@ -1,0 +1,31 @@
+[
+  {
+    "id": "lunch",
+    "name": "Launching the Lampa app in a browser",
+    "actions": [
+      {
+        "name": "The Lampa online cinema also works in many browsers, including those on older Smart TVs."
+      },
+      {
+        "name": "To launch the Lampa app, enter any of the following addresses in your browser's address bar:",
+        "links": [
+          {
+            "name": "lampa.mx",
+            "link": "http://lampa.mx/"
+          },
+          {
+            "name": "lampa.stream",
+            "link": "https://lampa.stream/"
+          },
+          {
+            "name": "bylampa.online",
+            "link": "https://bylampa.online/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "source": "./common/lampaSetup.json"
+  }
+]

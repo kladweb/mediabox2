@@ -1,0 +1,20 @@
+[
+  {
+    "type": "youmoney",
+    "price": 3,
+    "currentPrice": 220,
+    "active": 0
+  },
+  {
+    "type": "youmoney",
+    "price": 6,
+    "currentPrice": 410,
+    "active": 0
+  },
+  {
+    "type": "youmoney",
+    "price": 8,
+    "currentPrice": 520,
+    "active": 0
+  }
+]

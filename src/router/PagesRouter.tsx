@@ -13,6 +13,7 @@ import { PageAbout } from "../pages/PageAbout";
 import { CategoriesOperator } from "../components/CategoriesOperator.tsx";
 import { Blank } from "../components/Blank";
 import type { ITranslateI18n } from "../types/typesBox.ts";
+// import { PageTopUp } from "../pages/PageTopUp.tsx";
 
 export const PagesRouter = () => {
   const {i18n}: ITranslateI18n = useTranslation();
@@ -41,6 +42,8 @@ export const PagesRouter = () => {
         {/*<Route path='media/:player' element={<PageManual/>}/>*/}
         <Route path='faq' element={<Blank/>}/>
         <Route path='about' element={<PageAbout/>}/>
+        <Route path='topup' element={<Blank/>}/>
+        {/*<Route path='topup' element={<PageTopUp/>}/>*/}
       </Route>
 
 
