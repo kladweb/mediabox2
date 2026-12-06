@@ -8,6 +8,7 @@ type IAppColors = {
   mid22: string,
   light1: string,
   light11: string,
+  success: string,
 }
 export const appColors: IAppColors = {
   dark1: '#050303',
@@ -19,4 +20,5 @@ export const appColors: IAppColors = {
   mid22: 'rgba(244,201,81,0.3)',
   light1: '#efedf5',
   light11: 'rgba(239,237,245,0.2)',
+  success: '#65C18C',
 }

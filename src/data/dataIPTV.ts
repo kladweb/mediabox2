@@ -172,3 +172,35 @@ export const manualsTree: IManualsTree = {
   }
 }
 
+export interface IDataLot {
+  ID: number;
+  amount: number;
+  price: number;
+  discount: number;
+  available: boolean;
+}
+
+export const dataLots: IDataLot[] = [
+  {
+    ID: 1,
+    amount: 2,
+    price: 180,
+    discount: 5,
+    available: false
+  },
+  {
+    ID: 2,
+    amount: 5,
+    price: 425,
+    discount: 10,
+    available: false
+  },
+  {
+    ID: 3,
+    amount: 10,
+    price: 760,
+    discount: 20,
+    available: false
+  },
+]
+
