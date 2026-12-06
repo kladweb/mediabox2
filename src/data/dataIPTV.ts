@@ -186,14 +186,14 @@ export const dataLots: IDataLot[] = [
     amount: 2,
     price: 180,
     discount: 5,
-    available: true
+    available: false
   },
   {
     ID: 2,
     amount: 5,
     price: 425,
     discount: 10,
-    available: true
+    available: false
   },
   {
     ID: 3,
