@@ -9,11 +9,11 @@ import { PageDevices } from '../pages/PageDevices';
 import { PagePlayers } from "../pages/PagePlayers";
 import { PageManual } from "../pages/PageManual";
 import { PageCinemas } from "../pages/PageCinemas";
-// import { PageAbout } from "../pages/PageAbout";
+import { PageAbout } from "../pages/PageAbout";
 import { CategoriesOperator } from "../components/CategoriesOperator.tsx";
 import { Blank } from "../components/Blank";
 import type { ITranslateI18n } from "../types/typesBox.ts";
-import { PageTopUp } from "../pages/PageTopUp.tsx";
+// import { PageTopUp } from "../pages/PageTopUp.tsx";
 
 export const PagesRouter = () => {
   const {i18n}: ITranslateI18n = useTranslation();
@@ -41,9 +41,9 @@ export const PagesRouter = () => {
         {/*<Route path='media' element={<PageCinemas/>}/>*/}
         {/*<Route path='media/:player' element={<PageManual/>}/>*/}
         <Route path='faq' element={<Blank/>}/>
-        {/*<Route path='about' element={<PageAbout/>}/>*/}
+        <Route path='about' element={<PageAbout/>}/>
         <Route path='topup' element={<Blank/>}/>
-        <Route path='topup' element={<PageTopUp/>}/>
+        {/*<Route path='topup' element={<PageTopUp/>}/>*/}
       </Route>
 
 
