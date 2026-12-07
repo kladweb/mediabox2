@@ -1,7 +1,8 @@
-import { Box, CardMedia, Container, Toolbar } from "@mui/material";
+import { useEffect, useState } from "react";
+import { Box, CardMedia, CircularProgress, Container, Stack, Toolbar } from "@mui/material";
 import { appColors } from "../services/appColors.ts";
 import { sxParagraphAbout1 } from "../services/sxStyles.ts";
-import { dataLots, type IDataLot } from "../data/dataIPTV.ts";
+import { type IDataLot } from "../data/dataIPTV.ts";
 
 export const PageTopUp = () => {
   const MESSAGE1 = "Покупка%20лота%20"
@@ -12,6 +13,61 @@ export const PageTopUp = () => {
     if (!isAllow) return;
     const link = 'https://t.me/webmediamaster?text=' + MESSAGE1 + id + MESSAGE2 + MESSAGE3;
     window.open(link, '_blank', 'noopener,noreferrer');
+  }
+
+  const [dataLots, setDataLots] = useState<IDataLot[] | null>(null);
+
+  const loadPrices = async () => {
+    fetch(`https://642dd59966a20ec9cea70c6c.mockapi.io/tasks`, {
+      method: 'GET',
+      headers: {'content-type': 'application/json'},
+    })
+      .then(res => {
+        if (res.ok) {
+          return res.json();
+        } else {
+          throw new Error("Something went wrong!");
+        }
+      })
+      .then(data => {
+        console.log(data);
+        if (Array.isArray(data)) {
+          setDataLots(data);
+        } else {
+          throw new Error("Данные некорректны!");
+        }
+      })
+      .catch(error => {
+        const errorInfo = "Ошибка чтения поста с mockapi: " + error;
+        console.log(errorInfo);
+      })
+  }
+
+  const loader = (
+    <Box component="div"
+         sx={{
+           width: '100%',
+           height: '100vh',
+           display: 'flex',
+           justifyContent: 'center',
+           alignItems: 'center',
+         }}>
+      <Stack sx={{color: `${appColors.mid2}`, display: 'block'}}>
+        <CircularProgress color="inherit" sx={{textAlign: 'center'}}/>
+      </Stack>
+    </Box>
+  );
+
+  useEffect(() => {
+    loadPrices();
+  }, [])
+
+  if (!dataLots) {
+    return (
+      <>
+        {loader}
+      </>
+    )
   }
 
   return (
@@ -46,7 +102,8 @@ export const PageTopUp = () => {
             Пополнение через наш сайт работает только по картам банков РФ.
           </Box>
           <Box component='p' sx={sxParagraphAbout1}>
-            1. Выберите доступный лот пополнения (они открываются при наличии оборотных средств). После клика по лоту вы перейдете в Telegram финансового модератора.
+            1. Выберите доступный лот пополнения (они открываются при наличии оборотных средств). После клика по лоту вы
+            перейдете в Telegram финансового модератора.
           </Box>
           <Box component='p' sx={sxParagraphAbout1}>
             2. Далее необходимо написать финансовому модератору в телеграм сообщение с указанием номера лота и e-mail,
@@ -84,14 +141,14 @@ export const PageTopUp = () => {
             Пример скриншота
           </Box>
           <Box component='p' sx={sxParagraphAbout1}>
-            3. В ответ Вы получите сообщение, содержащее QR код - ссылку для оплаты.
+            3. В ответ Вы получите сообщение, содержащее QR код или ссылку для оплаты.
           </Box>
           <Box component='p' sx={sxParagraphAbout1}>
-            4. Перейдите по ссылке на сайт платежного сервиса ЮKassa и произведите оплату.
+            4. Перейдите по ссылке на сайт платежного сервиса ЮKassa (yoomoney) и произведите оплату.
           </Box>
           <Box component='p' sx={sxParagraphAbout1}>
-            5. После успешной оплаты вернитесь в телеграм и сообщаете модератору об оплате. Модератор может попросить прислать
-            электронный чек или квитанцию.
+            5. После успешной оплаты вернитесь в телеграм и сообщаете модератору об оплате. Модератор может попросить
+            Вас прислать электронный чек или квитанцию.
           </Box>
           <Box component='p' sx={sxParagraphAbout1}>
             6. После проверки оплаты перейдите на Ваш аккаунт ILookTV. В разделе финансы Вы увидите увеличение баланса
@@ -125,6 +182,7 @@ export const PageTopUp = () => {
                   backgroundColor: `${appColors.mid22}`,
                   borderRadius: '0.5em',
                   border: `solid, 2px ${appColors.mid22}`,
+                  cursor: `${lot.available ? 'pointer' : 'not-allowed'}`,
                   transition: '1s',
                   ':hover': {
                     transform: `${lot.available ? "scale(1.05)" : "none"}`,
