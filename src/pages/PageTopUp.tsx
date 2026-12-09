@@ -254,7 +254,7 @@ export const PageTopUp = () => {
             target="_blank"
             sx={{ml: "0.5em", color: `${appColors.mid2}`}}
           >
-            {'@webmaster'}
+            {'@WebMediaMaster'}
           </Link>
           {/*<Link to="https://t.me/webmediamaster" sx={{display: "inline-block"}}>@webmaster</Link>*/}
         </Box>
