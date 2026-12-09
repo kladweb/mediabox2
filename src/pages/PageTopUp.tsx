@@ -3,6 +3,7 @@ import { Box, CardMedia, CircularProgress, Container, Stack, Toolbar } from "@mu
 import { appColors } from "../services/appColors.ts";
 import { sxParagraphAbout1 } from "../services/sxStyles.ts";
 import { type IDataLot } from "../data/dataIPTV.ts";
+import Link from '@mui/material/Link';
 
 export const PageTopUp = () => {
   const MESSAGE1 = "Покупка%20лота%20"
@@ -30,7 +31,6 @@ export const PageTopUp = () => {
         }
       })
       .then(data => {
-        console.log(data);
         if (Array.isArray(data)) {
           setDataLots(data);
         } else {
@@ -102,12 +102,12 @@ export const PageTopUp = () => {
             Пополнение через наш сайт работает только по картам банков РФ.
           </Box>
           <Box component='p' sx={sxParagraphAbout1}>
-            1. Выберите доступный лот пополнения (лоты открываются при наличии оборотных средств). После клика по лоту вы
-            перейдете в Telegram финансового модератора.
+            1. Выберите доступный лот пополнения (лоты открываются при наличии оборотных средств). После нажатия на лот
+            вы перейдёте в Telegram финансового модератора.
           </Box>
           <Box component='p' sx={sxParagraphAbout1}>
-            2. Далее необходимо написать модератору в телеграм сообщение с указанием номера лота и e-mail,
-            на который зарегистрирован Ваш аккаунт ILookTV.
+            2. Напишите модератору сообщение, указав номер выбранного лота и e-mail, на который зарегистрирован ваш
+            аккаунт iLookTV.
           </Box>
           <Box component='p' sx={sxParagraphAbout1}>
             Пример сообщения.
@@ -117,7 +117,7 @@ export const PageTopUp = () => {
             скриншотом."
           </Box>
           <Box component='p' sx={{mt: 1, textIndent: '2em'}}>
-            К сообщению приложите скриншот части главной страницы ILookTV, где указан ваш e-mail.
+            К сообщению приложите скриншот главной страницы iLookTV, на котором виден ваш e-mail.
           </Box>
           <CardMedia
             component="img"
@@ -141,18 +141,20 @@ export const PageTopUp = () => {
             Пример скриншота
           </Box>
           <Box component='p' sx={sxParagraphAbout1}>
-            3. В ответ Вы получите сообщение, содержащее QR код или ссылку для оплаты.
+            3. В ответ вы получите QR-код или ссылку для оплаты.
           </Box>
           <Box component='p' sx={sxParagraphAbout1}>
-            4. Перейдите по ссылке на сайт платежного сервиса ЮKassa (yoomoney) и произведите оплату.
+            4. Перейдите по ссылке на сайт платёжного сервиса ЮKassa (ЮMoney) и произведите оплату.
           </Box>
           <Box component='p' sx={sxParagraphAbout1}>
-            5. После успешной оплаты вернитесь в телеграм и сообщаете модератору об оплате. Модератор может попросить
-            Вас прислать электронный чек или квитанцию.
+            5. После успешной оплаты сообщите об этом модератору в Telegram. В некоторых случаях модератор может
+            попросить вас прислать скриншот электронного чека или квитанции об оплате.
+            Зачисление средств на ваш аккаунт производится вручную. Обычно это занимает несколько минут после
+            подтверждения оплаты.
           </Box>
           <Box component='p' sx={sxParagraphAbout1}>
-            6. После проверки оплаты перейдите на Ваш аккаунт ILookTV. В разделе финансы Вы увидите увеличение баланса
-            на сумму согласно оплаченного лота.
+            6. Перейдите в свой аккаунт ILookTV. В разделе «Финансы» вы увидите увеличение баланса на сумму,
+            соответствующую оплаченному лоту.
           </Box>
           <Box component='p' sx={sxParagraphAbout1}>
             7. Приятного пользования!
@@ -243,6 +245,18 @@ export const PageTopUp = () => {
           }}>
             ПРИМЕЧАНИЕ: курс платежной системы $1 = 95₽.
           </Box>
+          <Box component='p' sx={{display: 'inline-block', my: "0", textIndent: '2em'}}>
+            У вас остались вопросы? Пишите:
+          </Box>
+          <Link
+            href="https://t.me/webmediamaster"
+            underline="hover"
+            target="_blank"
+            sx={{ml: "0.5em", color: `${appColors.mid2}`}}
+          >
+            {'@webmaster'}
+          </Link>
+          {/*<Link to="https://t.me/webmediamaster" sx={{display: "inline-block"}}>@webmaster</Link>*/}
         </Box>
       </Toolbar>
     </Container>

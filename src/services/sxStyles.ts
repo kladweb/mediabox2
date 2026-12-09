@@ -120,7 +120,7 @@ export const sxLinksPlugins = {
 }
 
 export const sxParagraphAbout1 = {
-  my: 0, textIndent: '2em'
+  my: "0", width: "100%", textIndent: '2em'
 }
 
 export const sxButtonCoffee = {
