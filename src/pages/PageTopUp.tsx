@@ -206,7 +206,7 @@ export const PageTopUp = () => {
                     m: 0, fontSize: {xs: '1rem', md: '1.3rem'},
                     fontWeight: '400',
                   }}>
-                    {`Зачисляемая сумма: ${lot.amount} $`}
+                    {`Зачисляемая сумма: $${lot.amount}`}
                   </Box>
                   <Box component='p' sx={{
                     m: 0, fontSize: {xs: '1rem', md: '1.3rem'},
