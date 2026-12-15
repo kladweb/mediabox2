@@ -85,7 +85,7 @@ export const PageTopUp = () => {
             textWrap: 'balance'
           }}
         >
-          Порядок пополнения счета ILookTV через mediabox со скидкой
+          Порядок пополнения счета ILookTV (VipDrive) через mediabox со скидкой
         </Box>
         <Box
           component='div'
@@ -95,7 +95,7 @@ export const PageTopUp = () => {
             fontSize: {xs: '1rem', md: '1.25rem'},
             fontWeight: '400',
             color: appColors.light1,
-            textAlign: 'justify',
+            textAlign: 'left',
           }}
         >
           <Box component='p' sx={sxParagraphAbout1}>
@@ -110,14 +110,14 @@ export const PageTopUp = () => {
             аккаунт iLookTV.
           </Box>
           <Box component='p' sx={sxParagraphAbout1}>
-            Пример сообщения.
+            Пример сообщения:
           </Box>
           <Box component='p' sx={{m: '1rem  0 0', textIndent: '2em', fontStyle: 'italic'}}>
             "Покупка лота 2. Мой аккаунт ILookTV: *****@**.** (Ваш e-mail). Принадлежность аккаунта подтверждаю
             скриншотом."
           </Box>
           <Box component='p' sx={{mt: 1, textIndent: '2em'}}>
-            К сообщению приложите скриншот главной страницы iLookTV, на котором виден ваш e-mail.
+            К сообщению приложите скриншот главной страницы ILookTV, на котором виден ваш e-mail.
           </Box>
           <CardMedia
             component="img"
@@ -149,8 +149,10 @@ export const PageTopUp = () => {
           <Box component='p' sx={sxParagraphAbout1}>
             5. После успешной оплаты сообщите об этом модератору в Telegram. В некоторых случаях модератор может
             попросить вас прислать скриншот электронного чека или квитанции об оплате.
-            Зачисление средств на ваш аккаунт производится вручную. Обычно это занимает несколько минут после
-            подтверждения оплаты.
+            Зачисление средств на ваш аккаунт ILookTV производится в ручном режиме путем перевода с нашего аккаунта
+            mediabox на ILookTV. Обычно это занимает несколько минут после подтверждения оплаты.
+
+
           </Box>
           <Box component='p' sx={sxParagraphAbout1}>
             6. Перейдите в свой аккаунт ILookTV. В разделе «Финансы» вы увидите увеличение баланса на сумму,
@@ -160,7 +162,7 @@ export const PageTopUp = () => {
             7. Приятного пользования!
           </Box>
           <Box
-            component='h3'
+            component='h2'
             sx={{
               m: {xs: '1em auto', md: '1em auto'},
               width: '100%',
@@ -237,16 +239,16 @@ export const PageTopUp = () => {
               </Box>
             ))
           }
-          <Box component='p' sx={{
-            textAlign: 'center',
-            color: `${appColors.mid21}`,
-            fontSize: {xs: '0.9rem', md: '1.1rem'},
-            fontWeight: '300',
-          }}>
-            ПРИМЕЧАНИЕ: курс платежной системы $1 = 95₽.
-          </Box>
+          {/*<Box component='p' sx={{*/}
+          {/*  textAlign: 'center',*/}
+          {/*  color: `${appColors.mid21}`,*/}
+          {/*  fontSize: {xs: '0.9rem', md: '1.1rem'},*/}
+          {/*  fontWeight: '300',*/}
+          {/*}}>*/}
+          {/*  ПРИМЕЧАНИЕ: курс платежной системы $1 = 95₽.*/}
+          {/*</Box>*/}
           <Box component='p' sx={{display: 'inline-block', my: "0", textIndent: '2em'}}>
-            У вас остались вопросы? Пишите:
+            У вас остались вопросы или сомнения? Пишите:
           </Box>
           <Link
             href="https://t.me/webmediamaster"
@@ -257,6 +259,57 @@ export const PageTopUp = () => {
             {'@WebMediaMaster'}
           </Link>
           {/*<Link to="https://t.me/webmediamaster" sx={{display: "inline-block"}}>@webmaster</Link>*/}
+        </Box>
+        <Box
+          component='div'
+          sx={{
+            m: '0 auto 2rem',
+            width: '100%',
+            fontSize: {xs: '1rem', md: '1.25rem'},
+            fontWeight: '400',
+            color: appColors.light1,
+            textAlign: 'justify',
+          }}
+        >
+          <Box
+            component='h2'
+            sx={{
+              m: {xs: '1em auto', md: '1em auto'},
+              width: '100%',
+              fontSize: {xs: '1rem', md: '1.5rem'},
+              fontWeight: '500',
+              color: appColors.mid2,
+              textAlign: 'center',
+            }}
+          >
+            Преимущества пополнения счета ILookTV через mediabox:
+          </Box>
+          <Box component='p' sx={sxParagraphAbout1}>
+            - возможность пополнения на более мелкую сумму (от $2);
+          </Box>
+          <Box component='p' sx={sxParagraphAbout1}>
+            - пополнение происходит по более выгодному курсу по сравнению с платежными системами, доступными на сайте
+            ILookTV;
+          </Box>
+          <Box component='p' sx={sxParagraphAbout1}>
+            - при оплате нет необходимости указывать свои персональные данные, кроме e-mail вашего аккаунта ILookTV, на который
+            будут переведены средства;
+          </Box>
+          <Box component='p' sx={sxParagraphAbout1}>
+            - при повторном пополнении доступна более крупная сумма с большей скидкой.
+          </Box>
+          <Box component='p' sx={sxParagraphAbout1}>
+            Пополнение путём перевода с нашего аккаунта не противоречит правилам ILookTV. Точно так же вы можете
+            делится средствами и переводить их на аккаунты друзей или знакомых внутри ILookTV.
+          </Box>
+          <Box component='p' sx={{
+            textAlign: 'center',
+            color: `${appColors.mid2}`,
+            fontSize: {xs: '1rem', md: '1.2rem'},
+            fontWeight: '500',
+          }}>
+            Экономьте вместе с MEDIABOX !
+          </Box>
         </Box>
       </Toolbar>
     </Container>
