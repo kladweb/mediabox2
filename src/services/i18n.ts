@@ -11,6 +11,8 @@ import ruShared from '../locales/ru/shared.json';
 import enShared from '../locales/en/shared.json';
 import enAbout from '../locales/en/about.json';
 import ruAbout from '../locales/ru/about.json';
+import ruPlaylist from '../locales/ru/playlist.json';
+import enPlaylist from '../locales/en/playlist.json';
 
 i18n
   .use(LanguageDetector)
@@ -22,14 +24,16 @@ i18n
         main: enMain,
         operators: enOperators,
         shared: enShared,
-        about: enAbout
+        about: enAbout,
+        playlist: enPlaylist
       },
       ru: {
         header: ruHeader,
         main: ruMain,
         operators: ruOperators,
         shared: ruShared,
-        about: ruAbout
+        about: ruAbout,
+        playlist: ruPlaylist
       },
     },
     debug: false,

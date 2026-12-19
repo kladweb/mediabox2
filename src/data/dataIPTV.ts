@@ -53,16 +53,23 @@ export const players: Iplayers = {
 };
 
 export const operators: Ioperators = {
-  ilooktv: {
-    name: 'ILookTv',
+  // ilooktv: {
+  //   name: 'ILookTv',
+  //   links: [
+  //     'https://vipdrive.net/welcome/signup/54e9515db854ab61',
+  //     'https://tvlider.net/welcome/signup/54e9515db854ab61',
+  //     'https://melord.net/welcome/signup/54e9515db854ab61',
+  //     'https://jinopro.net/welcome/signup/54e9515db854ab61',
+  //     'https://iseetv.net/welcome/signup/54e9515db854ab61',
+  //   ],
+  //   epg: 'http://epg.it999.ru/epg.xml.gz'
+  // },
+  mediabox: {
+    name: 'MEDIABOX',
     links: [
-      'https://vipdrive.net/welcome/signup/54e9515db854ab61',
-      'https://tvlider.net/welcome/signup/54e9515db854ab61',
-      'https://melord.net/welcome/signup/54e9515db854ab61',
-      'https://jinopro.net/welcome/signup/54e9515db854ab61',
-      'https://iseetv.net/welcome/signup/54e9515db854ab61',
+      '/playlist'
     ],
-    epg: 'http://epg.it999.ru/epg.xml.gz'
+    epg: 'http://epg.cdntv.online/full.xml.gz'
   },
   sharavoz: {
     name: 'Sharavoz',
