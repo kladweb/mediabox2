@@ -4,10 +4,11 @@ import { appColors } from "../services/appColors";
 import { operators } from "../data/dataIPTV";
 import type { ITranslate, PropsOperator } from "../types/typesBox";
 import i18n from "../services/i18n.ts";
-import { NavLink, useParams } from "react-router-dom";
+import { NavLink, useNavigate, useParams } from "react-router-dom";
 
 export const CardChoosing = ({operator}: PropsOperator) => {
   const {t}: ITranslate = useTranslation();
+  const navigate = useNavigate();
   const currentLang = useParams();
   const lang = currentLang.language;
   const prices: string[] = `${t(`operators:price-${operator}`)}`.split('-');
@@ -85,32 +86,61 @@ export const CardChoosing = ({operator}: PropsOperator) => {
             </ul>
           }
         </Typography>
-        <Box
-          component='button'
-          onClick={(): void => {
-            handlerOperator(links[0]);
-          }}
-          sx={{
-            display: 'inline-block',
-            p: '0.6em 1em 0.5em',
-            mt: '1em',
-            textDecoration: 'none',
-            color: `${appColors.mid2}`,
-            fontSize: {xs: '1rem', md: '1.1rem'},
-            fontWeight: '400',
-            backgroundColor: `${appColors.mid1}`,
-            borderRadius: '0.75em',
-            border: 'none',
-            cursor: 'pointer',
-            transition: '0.2s',
-            ':hover': {
-              opacity: '0.8',
-              transition: '0.2s'
-            }
-          }}
-        >
-          {t('operators:link')}
-        </Box>
+        {
+          operator === "mediabox" ?
+            <Box
+              component='button'
+              onClick={(): void => {
+                navigate(`/${lang}${links[0]}`);
+              }}
+              sx={{
+                display: 'inline-block',
+                p: '0.6em 1em 0.5em',
+                mt: '1em',
+                textDecoration: 'none',
+                color: `${appColors.mid2}`,
+                fontSize: {xs: '1rem', md: '1.1rem'},
+                fontWeight: '400',
+                backgroundColor: `${appColors.mid1}`,
+                borderRadius: '0.75em',
+                border: 'none',
+                cursor: 'pointer',
+                transition: '0.2s',
+                ':hover': {
+                  opacity: '0.8',
+                  transition: '0.2s'
+                }
+              }}
+            >
+              {t('operators:linkOwn')}
+            </Box> :
+            <Box
+              component='button'
+              onClick={(): void => {
+                handlerOperator(links[0]);
+              }}
+              sx={{
+                display: 'inline-block',
+                p: '0.6em 1em 0.5em',
+                mt: '1em',
+                textDecoration: 'none',
+                color: `${appColors.mid2}`,
+                fontSize: {xs: '1rem', md: '1.1rem'},
+                fontWeight: '400',
+                backgroundColor: `${appColors.mid1}`,
+                borderRadius: '0.75em',
+                border: 'none',
+                cursor: 'pointer',
+                transition: '0.2s',
+                ':hover': {
+                  opacity: '0.8',
+                  transition: '0.2s'
+                }
+              }}
+            >
+              {t('operators:link')}
+            </Box>
+        }
         {
           (mirrors.length > 0) ?
             <div>
