@@ -56,9 +56,9 @@ export const PagePlaylist = () => {
           <Box component='p' sx={sxParagraphAbout2}>
             {t('playlist:dsr4')}
           </Box>
-          <Box component='p' sx={sxParagraphAbout2}>
-            {t('playlist:dsr5')}
-          </Box>
+          {/*<Box component='p' sx={sxParagraphAbout2}>*/}
+          {/*  {t('playlist:dsr5')}*/}
+          {/*</Box>*/}
           <Box component='p' sx={{display: 'inline-block', mt: 1, textIndent: '2em'}}>
             {t('playlist:dsr6')}
           </Box>
