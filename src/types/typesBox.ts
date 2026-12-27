@@ -112,7 +112,8 @@ type IOperator = {
 }
 
 export interface Ioperators {
-  mediabox: IOperator,
+  // mediabox: IOperator,
+  ilooktv: IOperator,
   sharavoz: IOperator,
   viplime: IOperator,
   // domavip: IOperator,
